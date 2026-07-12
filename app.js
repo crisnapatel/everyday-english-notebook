@@ -68,6 +68,7 @@ function renderMistakeNotebook() {
       <p class="wrong">${item.heard}</p>
       <p class="right">${item.natural}</p>
       <p>${item.rule}</p>
+      ${item.ru ? `<p class="russian-note">${item.ru}</p>` : ""}
     </article>
   `).join("");
 }
