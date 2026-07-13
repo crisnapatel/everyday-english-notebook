@@ -19,14 +19,22 @@ function renderShell() {
     en: {
       label: "English",
       short: "EN",
+      progressLabel: "English chapters",
+      chapterIds: ["past", "phrases", "quantity"],
       links: [
         ["past", "past.html", "01", "Past ideas"],
         ["phrases", "phrases.html", "02", "Natural phrases"],
         ["quantity", "quantity.html", "03", "Much or many?"],
       ],
     },
-    hi: { label: "Hindi · हिन्दी", short: "HI", note: "Chapters coming next", links: [] },
-    ru: { label: "Russian · Русский", short: "РУ", note: "Chapters coming next", links: [] },
+    hi: {
+      label: "Hindi · हिन्दी",
+      short: "HI",
+      progressLabel: "Hindi chapters",
+      chapterIds: ["hindi-bazaar"],
+      links: [["hindi-bazaar", "hindi-bazaar.html", "01", "बाज़ार · Bazaar"]],
+    },
+    ru: { label: "Russian · Русский", short: "РУ", progressLabel: "Russian chapters", chapterIds: [], note: "Chapters coming next", links: [] },
   };
 
   const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
@@ -36,9 +44,10 @@ function renderShell() {
   } catch {
     savedLanguage = "en";
   }
+  const pageLanguage = document.body.dataset.language || "en";
   const selectedLanguage = page === "home" && languages[requestedLanguage || savedLanguage]
     ? requestedLanguage || savedLanguage
-    : "en";
+    : pageLanguage;
   const language = languages[selectedLanguage];
 
   const groups = [
@@ -55,7 +64,7 @@ function renderShell() {
 
   const progress = readProgress();
   const completed = new Set(progress.completed);
-  const chapterIds = ["past", "phrases", "quantity"];
+  const chapterIds = language.chapterIds;
   const completedChapters = chapterIds.filter((id) => completed.has(id)).length;
 
   document.querySelector("[data-nav]").innerHTML = `
@@ -77,8 +86,8 @@ function renderShell() {
       </div>
     `).join("")}
     <div class="sidebar-progress" data-sidebar-progress>
-      <span>${selectedLanguage === "en" ? "English chapters" : language.label}</span>
-      <strong>${selectedLanguage === "en" ? `${completedChapters} / ${chapterIds.length}` : "Soon"}</strong>
+      <span>${language.progressLabel}</span>
+      <strong>${chapterIds.length ? `${completedChapters} / ${chapterIds.length}` : "Soon"}</strong>
     </div>
   `;
 
@@ -130,17 +139,17 @@ function renderChapterCorrections() {
 
   document.querySelectorAll("[data-corrections-topic]").forEach((list) => {
     const items = corrections.filter((item) => item.topic === list.dataset.correctionsTopic);
-    list.innerHTML = items.map((item) => `
+    list.innerHTML = items.length ? items.map((item) => `
       <article class="correction-row">
         <p class="wrong">${item.heard}</p>
         <p class="right">${item.natural}</p>
         <p>${item.rule}</p>
         ${item.ru ? `<p class="russian-note">${item.ru}</p>` : ""}
       </article>
-    `).join("");
+    `).join("") : `<p class="empty-state">No saved corrections for this chapter yet. Add them after a real study session.</p>`;
 
     const count = list.closest("details")?.querySelector("[data-correction-count]");
-    if (count) count.textContent = `${items.length} ${items.length === 1 ? "example" : "examples"}`;
+    if (count) count.textContent = items.length ? `${items.length} ${items.length === 1 ? "example" : "examples"}` : "None yet";
   });
 }
 
