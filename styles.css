@@ -64,6 +64,31 @@ main, .footer-inner {
 
 nav { height: 100%; display: flex; flex-direction: column; }
 
+.language-toggle {
+  margin: 18px 4px 0;
+  padding: 3px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #e9ece6;
+}
+
+.language-toggle button {
+  margin: 0;
+  padding: 6px 4px;
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.language-toggle button:hover { color: var(--ink); background: rgba(255, 255, 255, 0.7); }
+.language-toggle button[aria-pressed="true"] { color: var(--sage); background: var(--card); box-shadow: 0 1px 4px rgba(36, 48, 43, 0.1); }
+
 .nav-group { margin-top: 20px; }
 
 .nav-group-title {
@@ -291,6 +316,7 @@ footer { grid-column: 2; grid-row: 2; border-top: 1px solid var(--line); color: 
   nav { width: 100%; height: auto; flex-direction: row; gap: 4px; overflow-x: auto; scrollbar-width: none; }
   nav::-webkit-scrollbar { display: none; }
   .nav-group { display: flex; flex: 0 0 auto; margin: 0; gap: 4px; }
+  .language-toggle { width: 116px; flex: 0 0 116px; margin: 0 4px 0 0; }
   .nav-group-title, .nav-index, .sidebar-progress, .nav-empty, .nav-group-future { display: none; }
   nav a { margin: 0; padding: 7px 9px; white-space: nowrap; font-size: 0.8rem; }
   nav a[aria-current="page"] { box-shadow: none; }

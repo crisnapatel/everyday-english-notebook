@@ -1,4 +1,5 @@
 const storageKey = "language-notes-progress-v1";
+const languageKey = "language-notes-language";
 
 function readProgress() {
   try {
@@ -14,28 +15,41 @@ function writeProgress(progress) {
 
 function renderShell() {
   const page = document.body.dataset.page || "home";
-  const groups = [
-    {
-      label: "Start",
-      links: [["home", "index.html", "", "Overview"]],
-    },
-    {
+  const languages = {
+    en: {
       label: "English",
+      short: "EN",
       links: [
         ["past", "past.html", "01", "Past ideas"],
         ["phrases", "phrases.html", "02", "Natural phrases"],
         ["quantity", "quantity.html", "03", "Much or many?"],
       ],
     },
+    hi: { label: "Hindi · हिन्दी", short: "HI", note: "Chapters coming next", links: [] },
+    ru: { label: "Russian · Русский", short: "РУ", note: "Chapters coming next", links: [] },
+  };
+
+  const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+  let savedLanguage = "en";
+  try {
+    savedLanguage = localStorage.getItem(languageKey) || "en";
+  } catch {
+    savedLanguage = "en";
+  }
+  const selectedLanguage = page === "home" && languages[requestedLanguage || savedLanguage]
+    ? requestedLanguage || savedLanguage
+    : "en";
+  const language = languages[selectedLanguage];
+
+  const groups = [
     {
-      label: "Hindi · हिन्दी",
-      note: "Chapters coming next",
-      links: [],
+      label: "Start",
+      links: [["home", "index.html", "", "Overview"]],
     },
     {
-      label: "Russian · Русский",
-      note: "Chapters coming next",
-      links: [],
+      label: language.label,
+      note: language.note,
+      links: language.links,
     },
   ];
 
@@ -45,6 +59,11 @@ function renderShell() {
   const completedChapters = chapterIds.filter((id) => completed.has(id)).length;
 
   document.querySelector("[data-nav]").innerHTML = `
+    <div class="language-toggle" role="group" aria-label="Choose language">
+      ${Object.entries(languages).map(([code, item]) => `
+        <button type="button" data-language-choice="${code}" aria-pressed="${code === selectedLanguage}" title="${item.label}">${item.short}</button>
+      `).join("")}
+    </div>
     ${groups.map((group) => `
       <div class="nav-group ${group.links.length ? "" : "nav-group-future"}">
         <p class="nav-group-title">${group.label}</p>
@@ -58,10 +77,22 @@ function renderShell() {
       </div>
     `).join("")}
     <div class="sidebar-progress" data-sidebar-progress>
-      <span>English chapters</span>
-      <strong>${completedChapters} / ${chapterIds.length}</strong>
+      <span>${selectedLanguage === "en" ? "English chapters" : language.label}</span>
+      <strong>${selectedLanguage === "en" ? `${completedChapters} / ${chapterIds.length}` : "Soon"}</strong>
     </div>
   `;
+
+  document.querySelectorAll("[data-language-choice]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const choice = button.dataset.languageChoice;
+      try {
+        localStorage.setItem(languageKey, choice);
+      } catch {
+        // The URL still carries the choice if browser storage is unavailable.
+      }
+      window.location.href = choice === "en" ? "index.html" : `index.html?lang=${choice}`;
+    });
+  });
 
   document.querySelectorAll("[data-lesson-id]").forEach((element) => {
     const id = element.dataset.lessonId;
