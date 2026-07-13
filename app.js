@@ -43,13 +43,21 @@ function renderShell() {
       label: "Russian · Русский",
       short: "РУ",
       progressLabel: "Russian chapters",
-      chapterIds: ["russian-alphabet"],
-      links: [["russian-alphabet", "russian-alphabet.html", "01", "Алфавит · Alphabet", [
-        ["familiar", "1.1", "Familiar letters"],
-        ["false-friends", "1.2", "False friends"],
-        ["new-letters", "1.3", "New consonants"],
-        ["vowels-signs", "1.4", "Vowels & signs"],
-      ]]],
+      chapterIds: ["russian-alphabet", "russian-introductions"],
+      links: [
+        ["russian-alphabet", "russian-alphabet.html", "01", "Алфавит · Alphabet", [
+          ["familiar", "1.1", "Familiar letters"],
+          ["false-friends", "1.2", "False friends"],
+          ["new-letters", "1.3", "New consonants"],
+          ["vowels-signs", "1.4", "Vowels & signs"],
+        ]],
+        ["russian-introductions", "russian-introductions.html", "02", "Знакомство · Meeting", [
+          ["greetings", "2.1", "Greetings"],
+          ["names", "2.2", "Names"],
+          ["pronouns", "2.3", "Pronouns & ‘to be’"],
+          ["where-from", "2.4", "Where are you from?"],
+        ]],
+      ],
     },
   };
 

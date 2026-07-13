@@ -288,6 +288,22 @@ h3 { margin: 0 0 6px; font-size: 1.15rem; }
 .alphabet-strip { padding: 15px 17px; display: flex; flex-wrap: wrap; gap: 6px 11px; border-radius: 12px; background: var(--paper); font-family: "Times New Roman", Georgia, serif; font-size: 1.18rem; line-height: 1.5; }
 .alphabet-strip span { min-width: 18px; text-align: center; }
 
+.phrase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 14px; }
+.phrase-card { padding: 13px 14px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: start; border-radius: 12px; background: var(--paper); }
+.phrase-card strong { font-family: "Times New Roman", Georgia, serif; font-size: 1.17rem; }
+.phrase-card .phrase-reading, .phrase-card .phrase-meaning { grid-column: 1; }
+.phrase-reading { color: var(--muted); font-size: 0.82rem; font-style: italic; }
+.phrase-meaning { color: var(--sage); font-size: 0.84rem; }
+.phrase-card .speak-button { grid-column: 2; grid-row: 1 / 3; }
+
+.pronoun-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.pronoun-card { padding: 11px 12px; border-radius: 10px; background: var(--paper); }
+.pronoun-card strong { display: block; font-family: "Times New Roman", Georgia, serif; font-size: 1.2rem; }
+.pronoun-card span { color: var(--muted); font-size: 0.8rem; }
+
+.grammar-formula { margin-top: 14px; padding: 14px 16px; border-left: 3px solid var(--peach); border-radius: 0 11px 11px 0; background: var(--peach-pale); }
+.grammar-formula p { margin: 4px 0; }
+
 .lesson-hero { max-width: 820px; margin-bottom: 24px; }
 .lesson-hero h1 { font-size: clamp(1.9rem, 3.3vw, 2.65rem); }
 .content-stack { display: grid; gap: 14px; max-width: 900px; }
@@ -393,7 +409,8 @@ footer { grid-column: 2; grid-row: 2; border-top: 1px solid var(--line); color: 
   nav a[aria-current="page"] { box-shadow: none; }
   main, .footer-inner { width: calc(100% - 28px); }
   main { padding-top: 28px; }
-  .today, .lesson-grid, .comparison, .phrase-list, .future-languages, .practice-set, .vocab-grid { grid-template-columns: 1fr; }
+  .today, .lesson-grid, .comparison, .phrase-list, .future-languages, .practice-set, .vocab-grid, .phrase-grid { grid-template-columns: 1fr; }
+  .pronoun-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-heading { align-items: flex-start; flex-direction: column; }
   .chapter-end { align-items: flex-start; flex-direction: column; }
   .russian-word { grid-template-columns: 1fr auto; }
