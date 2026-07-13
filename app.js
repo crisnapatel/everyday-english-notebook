@@ -1,4 +1,4 @@
-const storageKey = "laima-english-progress-v1";
+const storageKey = "language-notes-progress-v1";
 
 function readProgress() {
   try {
@@ -17,10 +17,10 @@ function renderShell() {
   const groups = [
     {
       label: "Start",
-      links: [["home", "index.html", "", "Home"]],
+      links: [["home", "index.html", "", "Overview"]],
     },
     {
-      label: "Learn",
+      label: "English",
       links: [
         ["past", "past.html", "01", "Past ideas"],
         ["phrases", "phrases.html", "02", "Natural phrases"],
@@ -28,22 +28,25 @@ function renderShell() {
       ],
     },
     {
-      label: "Review",
-      links: [
-        ["notebook", "notebook.html", "", "Corrections"],
-        ["practice", "practice.html", "", "Practice"],
-      ],
+      label: "Hindi · हिन्दी",
+      note: "Chapters coming next",
+      links: [],
+    },
+    {
+      label: "Russian · Русский",
+      note: "Chapters coming next",
+      links: [],
     },
   ];
 
   const progress = readProgress();
   const completed = new Set(progress.completed);
-  const lessonIds = ["past", "phrases", "quantity"];
-  const completedLessons = lessonIds.filter((id) => completed.has(id)).length;
+  const chapterIds = ["past", "phrases", "quantity"];
+  const completedChapters = chapterIds.filter((id) => completed.has(id)).length;
 
   document.querySelector("[data-nav]").innerHTML = `
     ${groups.map((group) => `
-      <div class="nav-group">
+      <div class="nav-group ${group.links.length ? "" : "nav-group-future"}">
         <p class="nav-group-title">${group.label}</p>
         ${group.links.map(([id, href, number, label]) => `
           <a href="${href}" ${id === page ? 'aria-current="page"' : ""}>
@@ -51,11 +54,12 @@ function renderShell() {
             <span>${label}</span>
           </a>
         `).join("")}
+        ${group.note ? `<p class="nav-empty">${group.note}</p>` : ""}
       </div>
     `).join("")}
     <div class="sidebar-progress" data-sidebar-progress>
-      <span>Lesson progress</span>
-      <strong>${completedLessons} / ${lessonIds.length}</strong>
+      <span>English chapters</span>
+      <strong>${completedChapters} / ${chapterIds.length}</strong>
     </div>
   `;
 
@@ -77,33 +81,43 @@ function renderShell() {
       writeProgress(next);
       button.textContent = "Completed ✓";
       button.closest("[data-lesson-id]")?.classList.add("is-complete");
-      const count = lessonIds.filter((lessonId) => next.completed.includes(lessonId)).length;
+      const count = chapterIds.filter((chapterId) => next.completed.includes(chapterId)).length;
       const sidebarProgress = document.querySelector("[data-sidebar-progress] strong");
-      if (sidebarProgress) sidebarProgress.textContent = `${count} / ${lessonIds.length}`;
+      if (sidebarProgress) sidebarProgress.textContent = `${count} / ${chapterIds.length}`;
     });
   });
 
-  const score = document.querySelector("[data-score]");
-  if (score) {
+  document.querySelectorAll("[data-score]").forEach((score) => {
     score.textContent = progress.attempts
       ? `${progress.correct}/${progress.attempts} correct so far`
       : "Your practice score will appear here";
-  }
+  });
 }
 
-function renderMistakeNotebook() {
-  const list = document.querySelector("[data-mistake-list]");
-  if (!list || !window.LAIMA_MISTAKES) return;
+function renderChapterCorrections() {
+  const corrections = window.LANGUAGE_CORRECTIONS || [];
 
-  list.innerHTML = window.LAIMA_MISTAKES.map((item) => `
-    <article class="content-card correction-card">
-      <p class="eyebrow">${item.category}</p>
-      <p class="wrong">${item.heard}</p>
-      <p class="right">${item.natural}</p>
-      <p>${item.rule}</p>
-      ${item.ru ? `<p class="russian-note">${item.ru}</p>` : ""}
-    </article>
-  `).join("");
+  document.querySelectorAll("[data-corrections-topic]").forEach((list) => {
+    const items = corrections.filter((item) => item.topic === list.dataset.correctionsTopic);
+    list.innerHTML = items.map((item) => `
+      <article class="correction-row">
+        <p class="wrong">${item.heard}</p>
+        <p class="right">${item.natural}</p>
+        <p>${item.rule}</p>
+        ${item.ru ? `<p class="russian-note">${item.ru}</p>` : ""}
+      </article>
+    `).join("");
+
+    const count = list.closest("details")?.querySelector("[data-correction-count]");
+    if (count) count.textContent = `${items.length} ${items.length === 1 ? "example" : "examples"}`;
+  });
+}
+
+function updateScores() {
+  const progress = readProgress();
+  document.querySelectorAll("[data-score]").forEach((score) => {
+    score.textContent = `${progress.correct}/${progress.attempts} correct so far`;
+  });
 }
 
 function setupChecks() {
@@ -128,6 +142,7 @@ function setupChecks() {
         if (correct) progress.correct += 1;
         writeProgress(progress);
         form.dataset.attempted = "true";
+        updateScores();
       }
     });
   });
@@ -135,6 +150,6 @@ function setupChecks() {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderShell();
-  renderMistakeNotebook();
+  renderChapterCorrections();
   setupChecks();
 });

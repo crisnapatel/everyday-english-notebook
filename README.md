@@ -1,16 +1,15 @@
-# Laima's English Notebook
+# Language Notes
 
-A small GitHub Pages-ready learning site built from Laima's real English mistakes.
+An organised GitHub Pages notebook for learning English, Hindi and Russian through short chapters, saved corrections and optional practice.
 
 Live site: https://crisnapatel.github.io/language-notes/
 
-## Add a new mistake
+## Add new material
 
-Add an entry to `mistakes.js`, then turn repeated patterns into a focused lesson or practice question. Keep examples personal and useful, but avoid private details.
-
-## Preview locally
-
-Open `index.html`, or serve this folder with any static file server.
+- Add observed corrections to `corrections.js` with the appropriate chapter topic.
+- Keep each learning topic as its own chapter page.
+- Place chapter-specific corrections and practice inside the folded Review sections at the bottom of that chapter.
+- Keep examples useful and avoid private details.
 
 ## Publishing
 

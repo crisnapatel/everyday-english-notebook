@@ -1,7 +1,7 @@
-window.LAIMA_MISTAKES = [
+window.LANGUAGE_CORRECTIONS = [
   {
     id: "past-didnt",
-    category: "Past ideas",
+    topic: "past",
     heard: "I don't go there yesterday.",
     natural: "I didn't go there yesterday.",
     rule: "For a finished past action, use didn't. After didn't, say go, not went.",
@@ -9,7 +9,7 @@ window.LAIMA_MISTAKES = [
   },
   {
     id: "past-could",
-    category: "Past ideas",
+    topic: "past",
     heard: "When I was younger, I can stay awake all night.",
     natural: "When I was younger, I could stay awake all night.",
     rule: "Use could for something you were generally able to do in the past.",
@@ -17,7 +17,7 @@ window.LAIMA_MISTAKES = [
   },
   {
     id: "past-would",
-    category: "Past ideas",
+    topic: "past",
     heard: "I thought it will be easy.",
     natural: "I thought it would be easy.",
     rule: "After thought or said in the past, will usually changes to would.",
@@ -25,7 +25,7 @@ window.LAIMA_MISTAKES = [
   },
   {
     id: "take-photo",
-    category: "Natural phrases",
+    topic: "phrases",
     heard: "Can you make a photo of us?",
     natural: "Can you take a photo of us?",
     rule: "English uses the phrase take a photo.",
@@ -33,7 +33,7 @@ window.LAIMA_MISTAKES = [
   },
   {
     id: "much-many",
-    category: "Much or many?",
+    topic: "quantity",
     heard: "There wasn't many time.",
     natural: "There wasn't much time.",
     rule: "Use many when you can count the noun. Use much when you cannot.",
