@@ -14,21 +14,51 @@ function writeProgress(progress) {
 
 function renderShell() {
   const page = document.body.dataset.page || "home";
-  const links = [
-    ["home", "index.html", "Home"],
-    ["past", "past.html", "Past ideas"],
-    ["phrases", "phrases.html", "Natural phrases"],
-    ["quantity", "quantity.html", "Much or many?"],
-    ["notebook", "notebook.html", "Corrections"],
-    ["practice", "practice.html", "Practice"],
+  const groups = [
+    {
+      label: "Start",
+      links: [["home", "index.html", "", "Home"]],
+    },
+    {
+      label: "Learn",
+      links: [
+        ["past", "past.html", "01", "Past ideas"],
+        ["phrases", "phrases.html", "02", "Natural phrases"],
+        ["quantity", "quantity.html", "03", "Much or many?"],
+      ],
+    },
+    {
+      label: "Review",
+      links: [
+        ["notebook", "notebook.html", "", "Corrections"],
+        ["practice", "practice.html", "", "Practice"],
+      ],
+    },
   ];
-
-  document.querySelector("[data-nav]").innerHTML = links
-    .map(([id, href, label]) => `<a href="${href}" ${id === page ? 'aria-current="page"' : ""}>${label}</a>`)
-    .join("");
 
   const progress = readProgress();
   const completed = new Set(progress.completed);
+  const lessonIds = ["past", "phrases", "quantity"];
+  const completedLessons = lessonIds.filter((id) => completed.has(id)).length;
+
+  document.querySelector("[data-nav]").innerHTML = `
+    ${groups.map((group) => `
+      <div class="nav-group">
+        <p class="nav-group-title">${group.label}</p>
+        ${group.links.map(([id, href, number, label]) => `
+          <a href="${href}" ${id === page ? 'aria-current="page"' : ""}>
+            ${number ? `<span class="nav-index">${number}</span>` : ""}
+            <span>${label}</span>
+          </a>
+        `).join("")}
+      </div>
+    `).join("")}
+    <div class="sidebar-progress" data-sidebar-progress>
+      <span>Lesson progress</span>
+      <strong>${completedLessons} / ${lessonIds.length}</strong>
+    </div>
+  `;
+
   document.querySelectorAll("[data-lesson-id]").forEach((element) => {
     const id = element.dataset.lessonId;
     if (completed.has(id)) {
@@ -47,6 +77,9 @@ function renderShell() {
       writeProgress(next);
       button.textContent = "Completed ✓";
       button.closest("[data-lesson-id]")?.classList.add("is-complete");
+      const count = lessonIds.filter((lessonId) => next.completed.includes(lessonId)).length;
+      const sidebarProgress = document.querySelector("[data-sidebar-progress] strong");
+      if (sidebarProgress) sidebarProgress.textContent = `${count} / ${lessonIds.length}`;
     });
   });
 

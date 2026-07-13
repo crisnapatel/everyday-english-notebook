@@ -2,7 +2,7 @@
 
 A small GitHub Pages-ready learning site built from Laima's real English mistakes.
 
-Live site: https://crisnapatel.github.io/everyday-english-notebook/
+Live site: https://crisnapatel.github.io/language-notes/
 
 ## Add a new mistake
 
