@@ -39,7 +39,18 @@ function renderShell() {
         ["articles", "1.4", "Articles"],
       ]]],
     },
-    ru: { label: "Russian · Русский", short: "РУ", progressLabel: "Russian chapters", chapterIds: [], note: "Chapters coming next", links: [] },
+    ru: {
+      label: "Russian · Русский",
+      short: "РУ",
+      progressLabel: "Russian chapters",
+      chapterIds: ["russian-alphabet"],
+      links: [["russian-alphabet", "russian-alphabet.html", "01", "Алфавит · Alphabet", [
+        ["familiar", "1.1", "Familiar letters"],
+        ["false-friends", "1.2", "False friends"],
+        ["new-letters", "1.3", "New consonants"],
+        ["vowels-signs", "1.4", "Vowels & signs"],
+      ]]],
+    },
   };
 
   const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
@@ -215,8 +226,27 @@ function setupChecks() {
   });
 }
 
+function setupSpeech() {
+  document.querySelectorAll("[data-speak]").forEach((button) => {
+    if (!("speechSynthesis" in window)) {
+      button.disabled = true;
+      button.title = "Speech is not available in this browser";
+      return;
+    }
+
+    button.addEventListener("click", () => {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(button.dataset.speak);
+      utterance.lang = "ru-RU";
+      utterance.rate = 0.72;
+      window.speechSynthesis.speak(utterance);
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderShell();
   renderChapterCorrections();
   setupChecks();
+  setupSpeech();
 });
