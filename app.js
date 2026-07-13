@@ -32,7 +32,12 @@ function renderShell() {
       short: "HI",
       progressLabel: "Hindi chapters",
       chapterIds: ["hindi-bazaar"],
-      links: [["hindi-bazaar", "hindi-bazaar.html", "01", "बाज़ार · Bazaar"]],
+      links: [["hindi-bazaar", "hindi-bazaar.html", "01", "बाज़ार · Bazaar", [
+        ["word-order", "1.1", "Word order"],
+        ["questions", "1.2", "क्या, कहाँ"],
+        ["negation", "1.3", "Negation"],
+        ["articles", "1.4", "Articles"],
+      ]]],
     },
     ru: { label: "Russian · Русский", short: "РУ", progressLabel: "Russian chapters", chapterIds: [], note: "Chapters coming next", links: [] },
   };
@@ -76,7 +81,20 @@ function renderShell() {
     ${groups.map((group) => `
       <div class="nav-group ${group.links.length ? "" : "nav-group-future"}">
         <p class="nav-group-title">${group.label}</p>
-        ${group.links.map(([id, href, number, label]) => `
+        ${group.links.map(([id, href, number, label, sections]) => sections?.length ? `
+          <div class="nav-chapter">
+            <div class="nav-chapter-row">
+              <a href="${href}" ${id === page ? 'aria-current="page"' : ""}>
+                ${number ? `<span class="nav-index">${number}</span>` : ""}
+                <span>${label}</span>
+              </a>
+              <button class="nav-expand" type="button" data-nav-expand aria-expanded="${id === page}" aria-controls="subnav-${id}" aria-label="Show sections in ${label}">⌄</button>
+            </div>
+            <div class="nav-subnav" id="subnav-${id}" ${id === page ? "" : "hidden"}>
+              ${sections.map(([anchor, sectionNumber, sectionLabel]) => `<a href="${href}#${anchor}"><span>${sectionNumber}</span> ${sectionLabel}</a>`).join("")}
+            </div>
+          </div>
+        ` : `
           <a href="${href}" ${id === page ? 'aria-current="page"' : ""}>
             ${number ? `<span class="nav-index">${number}</span>` : ""}
             <span>${label}</span>
@@ -100,6 +118,15 @@ function renderShell() {
         // The URL still carries the choice if browser storage is unavailable.
       }
       window.location.href = choice === "en" ? "index.html" : `index.html?lang=${choice}`;
+    });
+  });
+
+  document.querySelectorAll("[data-nav-expand]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!isOpen));
+      panel.hidden = isOpen;
     });
   });
 
