@@ -31,19 +31,27 @@ function renderShell() {
       label: "Hindi · हिन्दी",
       short: "HI",
       progressLabel: "Hindi chapters",
-      chapterIds: ["hindi-bazaar"],
-      links: [["hindi-bazaar", "hindi-bazaar.html", "01", "बाज़ार · Bazaar", [
-        ["word-order", "1.1", "Word order"],
-        ["questions", "1.2", "क्या, कहाँ"],
-        ["negation", "1.3", "Negation"],
-        ["articles", "1.4", "Articles"],
-      ]]],
+      chapterIds: ["hindi-bazaar", "hindi-plurals"],
+      links: [
+        ["hindi-bazaar", "hindi-bazaar.html", "01", "बाज़ार · Bazaar", [
+          ["word-order", "1.1", "Word order"],
+          ["questions", "1.2", "क्या, कहाँ"],
+          ["negation", "1.3", "Negation"],
+          ["articles", "1.4", "Articles"],
+        ]],
+        ["hindi-plurals", "hindi-plurals.html", "02", "बहुवचन · Plurals", [
+          ["masculine-aa", "2.1", "Masculine -aa"],
+          ["feminine-ee", "2.2", "Feminine -ee"],
+          ["feminine-other", "2.3", "Other feminine nouns"],
+          ["unchanged", "2.4", "Unchanged plurals"],
+        ]],
+      ],
     },
     ru: {
       label: "Russian · Русский",
       short: "РУ",
       progressLabel: "Russian chapters",
-      chapterIds: ["russian-alphabet", "russian-introductions"],
+      chapterIds: ["russian-alphabet", "russian-introductions", "russian-nouns"],
       links: [
         ["russian-alphabet", "russian-alphabet.html", "01", "Алфавит · Alphabet", [
           ["familiar", "1.1", "Familiar letters"],
@@ -56,6 +64,12 @@ function renderShell() {
           ["names", "2.2", "Names"],
           ["pronouns", "2.3", "Pronouns & ‘to be’"],
           ["where-from", "2.4", "Where are you from?"],
+        ]],
+        ["russian-nouns", "russian-nouns.html", "03", "Существительные · Nouns", [
+          ["sound-traps", "3.1", "Sound traps"],
+          ["noun-gender", "3.2", "Noun gender"],
+          ["noun-plurals", "3.3", "Plural patterns"],
+          ["vocabulary", "3.4", "Vocabulary bank"],
         ]],
       ],
     },
@@ -245,7 +259,7 @@ function setupSpeech() {
     button.addEventListener("click", () => {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(button.dataset.speak);
-      utterance.lang = "ru-RU";
+      utterance.lang = button.dataset.speakLang || (document.body.dataset.language === "hi" ? "hi-IN" : "ru-RU");
       utterance.rate = 0.72;
       window.speechSynthesis.speak(utterance);
     });
