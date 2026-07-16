@@ -51,7 +51,7 @@ function renderShell() {
       label: "Russian · Русский",
       short: "РУ",
       progressLabel: "Russian chapters",
-      chapterIds: ["russian-alphabet", "russian-introductions", "russian-nouns"],
+      chapterIds: ["russian-alphabet", "russian-introductions", "russian-nouns", "russian-adjectives"],
       links: [
         ["russian-alphabet", "russian-alphabet.html", "01", "Алфавит · Alphabet", [
           ["familiar", "1.1", "Familiar letters"],
@@ -70,6 +70,12 @@ function renderShell() {
           ["noun-gender", "3.2", "Noun gender"],
           ["noun-plurals", "3.3", "Plural patterns"],
           ["vocabulary", "3.4", "Vocabulary bank"],
+        ]],
+        ["russian-adjectives", "russian-adjectives.html", "04", "Прилагательные · Adjectives", [
+          ["agreement", "4.1", "Match the noun"],
+          ["descriptions", "4.2", "Useful descriptions"],
+          ["questions", "4.3", "Ask what kind"],
+          ["mini-dialogues", "4.4", "Mini-dialogues"],
         ]],
       ],
     },
