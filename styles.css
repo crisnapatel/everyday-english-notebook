@@ -253,6 +253,10 @@ h3 { margin: 0 0 6px; font-size: 1.15rem; }
 .reading-key .hindi-text { color: var(--ink); font-weight: 750; }
 .option-roman, .question-roman { display: block; margin: 2px 0 0 23px; color: var(--muted); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.78rem; font-style: italic; font-weight: 400; }
 .question-roman { margin-left: 0; margin-top: 4px; }
+.devanagari-row { display: block; font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", Mangal, sans-serif; font-size: 1.45rem; line-height: 1.7; word-spacing: 0.28em; }
+.reading-passage { margin-top: 14px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.reading-passage .hindi-text { margin: 0; font-size: 1.34rem; line-height: 1.9; }
+.reading-passage .speak-button { margin-top: 14px; }
 
 .vocab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
 .vocab-grid div { padding: 10px 12px; border-radius: 10px; background: var(--paper); }

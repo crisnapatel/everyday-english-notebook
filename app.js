@@ -31,7 +31,7 @@ function renderShell() {
       label: "Hindi · हिन्दी",
       short: "HI",
       progressLabel: "Hindi chapters",
-      chapterIds: ["hindi-bazaar", "hindi-plurals"],
+      chapterIds: ["hindi-bazaar", "hindi-plurals", "hindi-reading"],
       links: [
         ["hindi-bazaar", "hindi-bazaar.html", "01", "बाज़ार · Bazaar", [
           ["word-order", "1.1", "Word order"],
@@ -44,6 +44,13 @@ function renderShell() {
           ["feminine-ee", "2.2", "Feminine -ee"],
           ["feminine-other", "2.3", "Other feminine nouns"],
           ["unchanged", "2.4", "Unchanged plurals"],
+        ]],
+        ["hindi-reading", "hindi-reading.html", "03", "पढ़ना · Reading", [
+          ["vowels", "3.1", "Vowels"],
+          ["vowel-marks", "3.2", "Vowel marks"],
+          ["consonants", "3.3", "Consonants"],
+          ["build-words", "3.4", "Build words"],
+          ["reading-passage", "3.5", "Reading passage"],
         ]],
       ],
     },
