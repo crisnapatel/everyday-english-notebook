@@ -51,7 +51,7 @@ function renderShell() {
       label: "Russian · Русский",
       short: "РУ",
       progressLabel: "Russian chapters",
-      chapterIds: ["russian-alphabet", "russian-introductions", "russian-nouns", "russian-adjectives"],
+      chapterIds: ["russian-alphabet", "russian-introductions", "russian-nouns", "russian-adjectives", "russian-numbers"],
       links: [
         ["russian-alphabet", "russian-alphabet.html", "01", "Алфавит · Alphabet", [
           ["familiar", "1.1", "Familiar letters"],
@@ -76,6 +76,13 @@ function renderShell() {
           ["descriptions", "4.2", "Useful descriptions"],
           ["questions", "4.3", "Ask what kind"],
           ["mini-dialogues", "4.4", "Mini-dialogues"],
+        ]],
+        ["russian-numbers", "russian-numbers.html", "05", "Числа · Numbers", [
+          ["zero-to-twenty", "5.1", "Zero to twenty"],
+          ["tens-hundreds", "5.2", "Tens to one thousand"],
+          ["build-numbers", "5.3", "Build any number"],
+          ["count-nouns", "5.4", "Count nouns"],
+          ["real-life", "5.5", "Prices & ages"],
         ]],
       ],
     },
