@@ -20,11 +20,16 @@ function renderShell() {
       label: "English",
       short: "EN",
       progressLabel: "English chapters",
-      chapterIds: ["past", "phrases", "quantity"],
+      chapterIds: ["past", "phrases", "quantity", "pronunciation"],
       links: [
         ["past", "past.html", "01", "Past ideas"],
         ["phrases", "phrases.html", "02", "Natural phrases"],
         ["quantity", "quantity.html", "03", "Much or many?"],
+        ["pronunciation", "pronunciation.html", "04", "Pronunciation notebook", [
+          ["word-list", "4.1", "Word list"],
+          ["practice-routine", "4.2", "Practice routine"],
+          ["reflexive-pronouns", "4.3", "Myself or herself?"],
+        ]],
       ],
     },
     hi: {
