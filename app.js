@@ -1,5 +1,6 @@
 const storageKey = "language-notes-progress-v1";
 const languageKey = "language-notes-language";
+const sidebarKey = "language-notes-sidebar-collapsed";
 
 function readProgress() {
   try {
@@ -20,7 +21,7 @@ function renderShell() {
       label: "English",
       short: "EN",
       progressLabel: "English chapters",
-      chapterIds: ["past", "phrases", "quantity", "pronunciation"],
+      chapterIds: ["past", "phrases", "quantity", "pronunciation", "present-tenses"],
       links: [
         ["past", "past.html", "01", "Past ideas"],
         ["phrases", "phrases.html", "02", "Natural phrases"],
@@ -30,32 +31,47 @@ function renderShell() {
           ["practice-routine", "4.2", "Practice routine"],
           ["reflexive-pronouns", "4.3", "Myself or herself?"],
         ]],
+        ["present-tenses", "present-tenses.html", "05", "Present simple or continuous?", [
+          ["quick-choice", "5.1", "Habit or around now?"],
+          ["forms", "5.2", "Build both forms"],
+          ["time-clues", "5.3", "Time clues"],
+          ["state-verbs", "5.4", "State verbs"],
+          ["meaning-changes", "5.5", "Meaning changes"],
+        ]],
       ],
     },
     hi: {
-      label: "Hindi · हिन्दी",
+      label: "Hindi",
       short: "HI",
       progressLabel: "Hindi chapters",
-      chapterIds: ["hindi-bazaar", "hindi-plurals", "hindi-reading"],
+      chapterIds: ["hindi-greetings", "hindi-plurals", "hindi-reading", "hindi-numbers"],
       links: [
-        ["hindi-bazaar", "hindi-bazaar.html", "01", "बाज़ार · Bazaar", [
-          ["word-order", "1.1", "Word order"],
-          ["questions", "1.2", "क्या, कहाँ"],
-          ["negation", "1.3", "Negation"],
-          ["articles", "1.4", "Articles"],
+        ["hindi-greetings", "hindi-greetings.html", "01", "Namaste · Greetings", [
+          ["greetings", "1.1", "Greet & introduce"],
+          ["to-be", "1.2", "Am, is & are"],
+          ["yes-no", "1.3", "Yes/no questions"],
+          ["this-that", "1.4", "This, that & they"],
+          ["what-who", "1.5", "What & who"],
+          ["names", "1.6", "Names & possession"],
         ]],
-        ["hindi-plurals", "hindi-plurals.html", "02", "बहुवचन · Plurals", [
+        ["hindi-plurals", "hindi-plurals.html", "02", "Bahuvachan · Plurals", [
           ["masculine-aa", "2.1", "Masculine -aa"],
           ["feminine-ee", "2.2", "Feminine -ee"],
           ["feminine-other", "2.3", "Other feminine nouns"],
           ["unchanged", "2.4", "Unchanged plurals"],
         ]],
-        ["hindi-reading", "hindi-reading.html", "03", "पढ़ना · Reading", [
+        ["hindi-reading", "hindi-reading.html", "03", "Parhna · Reading", [
           ["vowels", "3.1", "Vowels"],
           ["vowel-marks", "3.2", "Vowel marks"],
           ["consonants", "3.3", "Consonants"],
           ["build-words", "3.4", "Build words"],
           ["reading-passage", "3.5", "Reading passage"],
+        ]],
+        ["hindi-numbers", "hindi-numbers.html", "04", "Ginti · Numbers", [
+          ["zero-to-twenty", "4.1", "Zero to twenty"],
+          ["twenty-one-to-hundred", "4.2", "Twenty-one to one hundred"],
+          ["large-numbers", "4.3", "Larger numbers"],
+          ["real-life", "4.4", "Prices & ages"],
         ]],
       ],
     },
@@ -130,7 +146,9 @@ function renderShell() {
   const chapterIds = language.chapterIds;
   const completedChapters = chapterIds.filter((id) => completed.has(id)).length;
 
-  document.querySelector("[data-nav]").innerHTML = `
+  const nav = document.querySelector("[data-nav]");
+  nav.id = "site-navigation";
+  nav.innerHTML = `
     <div class="language-toggle" role="group" aria-label="Choose language">
       ${Object.entries(languages).map(([code, item]) => `
         <button type="button" data-language-choice="${code}" aria-pressed="${code === selectedLanguage}" title="${item.label}">${item.short}</button>
@@ -146,7 +164,7 @@ function renderShell() {
                 ${number ? `<span class="nav-index">${number}</span>` : ""}
                 <span>${label}</span>
               </a>
-              <button class="nav-expand" type="button" data-nav-expand aria-expanded="${id === page}" aria-controls="subnav-${id}" aria-label="Show sections in ${label}">⌄</button>
+              <button class="nav-expand" type="button" data-nav-expand aria-expanded="${id === page}" aria-controls="subnav-${id}" aria-label="${id === page ? "Hide" : "Show"} sections in ${label}">⌄</button>
             </div>
             <div class="nav-subnav" id="subnav-${id}" ${id === page ? "" : "hidden"}>
               ${sections.map(([anchor, sectionNumber, sectionLabel]) => `<a href="${href}#${anchor}"><span>${sectionNumber}</span> ${sectionLabel}</a>`).join("")}
@@ -184,6 +202,7 @@ function renderShell() {
       const panel = document.getElementById(button.getAttribute("aria-controls"));
       const isOpen = button.getAttribute("aria-expanded") === "true";
       button.setAttribute("aria-expanded", String(!isOpen));
+      button.setAttribute("aria-label", button.getAttribute("aria-label").replace(isOpen ? "Hide" : "Show", isOpen ? "Show" : "Hide"));
       panel.hidden = isOpen;
     });
   });
@@ -217,6 +236,83 @@ function renderShell() {
       ? `${progress.correct}/${progress.attempts} correct so far`
       : "Your practice score will appear here";
   });
+}
+
+function setupNavigationControls() {
+  const nav = document.querySelector("[data-nav]");
+  if (!nav) return;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "site-nav-toggle";
+  button.dataset.sidebarToggle = "";
+  button.setAttribute("aria-controls", nav.id);
+  button.innerHTML = `<span class="site-nav-toggle-icon" aria-hidden="true">←</span><span data-sidebar-toggle-label>Hide</span>`;
+  document.body.insertAdjacentElement("afterbegin", button);
+
+  const backdrop = document.createElement("button");
+  backdrop.type = "button";
+  backdrop.className = "nav-backdrop";
+  backdrop.setAttribute("aria-label", "Close navigation");
+  document.body.insertAdjacentElement("afterbegin", backdrop);
+
+  const mobile = window.matchMedia("(max-width: 760px)");
+  let desktopCollapsed = false;
+  try {
+    desktopCollapsed = localStorage.getItem(sidebarKey) === "true";
+  } catch {
+    desktopCollapsed = false;
+  }
+
+  const sync = () => {
+    if (mobile.matches) {
+      document.body.classList.remove("sidebar-collapsed");
+      const isOpen = document.body.classList.contains("nav-open");
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      button.querySelector("[data-sidebar-toggle-label]").textContent = isOpen ? "Close" : "Menu";
+      button.querySelector(".site-nav-toggle-icon").textContent = isOpen ? "×" : "☰";
+    } else {
+      document.body.classList.remove("nav-open");
+      document.body.classList.toggle("sidebar-collapsed", desktopCollapsed);
+      button.setAttribute("aria-expanded", String(!desktopCollapsed));
+      button.setAttribute("aria-label", desktopCollapsed ? "Show navigation" : "Hide navigation");
+      button.querySelector("[data-sidebar-toggle-label]").textContent = desktopCollapsed ? "Show" : "Hide";
+      button.querySelector(".site-nav-toggle-icon").textContent = desktopCollapsed ? "→" : "←";
+    }
+  };
+
+  const closeMobileNav = () => {
+    document.body.classList.remove("nav-open");
+    sync();
+  };
+
+  button.addEventListener("click", () => {
+    if (mobile.matches) {
+      document.body.classList.toggle("nav-open");
+    } else {
+      desktopCollapsed = !desktopCollapsed;
+      try {
+        localStorage.setItem(sidebarKey, String(desktopCollapsed));
+      } catch {
+        // The control still works for the current page without storage.
+      }
+    }
+    sync();
+  });
+
+  backdrop.addEventListener("click", closeMobileNav);
+  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    if (mobile.matches) closeMobileNav();
+  }));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.body.classList.contains("nav-open")) {
+      closeMobileNav();
+      button.focus();
+    }
+  });
+  mobile.addEventListener("change", sync);
+  sync();
 }
 
 function renderChapterCorrections() {
@@ -284,7 +380,9 @@ function setupSpeech() {
     button.addEventListener("click", () => {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(button.dataset.speak);
-      utterance.lang = button.dataset.speakLang || (document.body.dataset.language === "hi" ? "hi-IN" : "ru-RU");
+      const pageLanguage = document.body.dataset.language || "en";
+      const speechLanguages = { en: "en-GB", hi: "hi-IN", ru: "ru-RU" };
+      utterance.lang = button.dataset.speakLang || speechLanguages[pageLanguage] || "en-GB";
       utterance.rate = 0.72;
       window.speechSynthesis.speak(utterance);
     });
@@ -293,6 +391,7 @@ function setupSpeech() {
 
 document.addEventListener("DOMContentLoaded", () => {
   renderShell();
+  setupNavigationControls();
   renderChapterCorrections();
   setupChecks();
   setupSpeech();

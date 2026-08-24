@@ -50,7 +50,7 @@ window.LANGUAGE_CORRECTIONS = [
   {
     id: "pronunciation-chemistry",
     topic: "pronunciation",
-    heard: "CHE-mistry — ch as in Hindi च /tʃ/",
+    heard: "CHE-mistry — ch as in Hindi ch /tʃ/",
     natural: "chemistry — KEM-iss-tree — /ˈkem.ɪ.stri/",
     rule: "In chemistry, ch represents the /k/ sound.",
     ru: "В слове chemistry сочетание ch читается как /k/, не /tʃ/.",
@@ -58,7 +58,7 @@ window.LANGUAGE_CORRECTIONS = [
   {
     id: "pronunciation-pause",
     topic: "pronunciation",
-    heard: "पाउस — /paʊs/",
+    heard: "pouse — /paʊs/",
     natural: "pause — PAWZ — /pɔːz/",
     rule: "Use the vowel in saw and finish with a voiced z sound.",
     ru: "Гласный как в saw; последняя согласная звучит как /z/.",
