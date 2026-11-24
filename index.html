@@ -6,53 +6,120 @@
   <meta name="description" content="Organised language chapters for learning English, Hindi and Russian.">
   <title>Language Notes</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261124a">
 </head>
 <body data-page="home">
   <header class="site-header"><div class="header-inner"><a class="brand" href="index.html">Language Notes</a><nav data-nav aria-label="Chapter navigation"></nav></div></header>
   <main>
-    <section class="hero">
-      <p class="eyebrow">Three languages · one organised notebook</p>
-      <h1>Learn one useful chapter at a time.</h1>
-      <p class="lead">English, Hindi and Русский in one place. Each chapter contains a short lesson, saved corrections and optional practice.</p>
-    </section>
-
-    <div class="language-strip" aria-label="Languages in this notebook">
-      <span><strong>EN</strong> English</span>
-      <span><strong>HI</strong> Hindi</span>
-      <span><strong>RU</strong> Русский</span>
+    <div class="home-top">
+      <section class="hero home-hero">
+        <p class="eyebrow" data-home-eyebrow>English notebook</p>
+        <h1>Learn one useful chapter at a time.</h1>
+        <p class="lead" data-home-lead>Natural phrases, tenses, reading and pronunciation. Each chapter contains a short lesson, saved corrections and optional practice.</p>
+      </section>
+      <aside class="start-card" data-for="en" aria-label="Latest English chapter">
+        <p class="start-label">Latest chapter · English 09</p>
+        <p class="start-title">Small words, big difference</p>
+        <p>Is, doesn't, to and did: the small words that take your speaking from B1 to B2.</p>
+        <a class="button" href="speaking-gaps.html">Open chapter</a>
+      </aside>
+      <aside class="start-card" data-for="ne" aria-label="Latest Native-like English chapter" hidden>
+        <p class="start-label">Latest chapter · Native-like 01</p>
+        <p class="start-title">Precision moves</p>
+        <p>Counterfactual inversion, precise reframing and emphasis with what-clauses.</p>
+        <a class="button" href="ne-precision-moves.html">Open chapter</a>
+      </aside>
+      <aside class="start-card" data-for="hi" aria-label="Latest Hindi chapter" hidden>
+        <p class="start-label">Latest chapter · Hindi 04</p>
+        <p class="start-title">Ginti · Numbers</p>
+        <p>Zero to one hundred, then larger numbers for prices and ages.</p>
+        <a class="button" href="hindi-numbers.html">Open chapter</a>
+      </aside>
+      <aside class="start-card" data-for="ru" aria-label="Latest Russian chapter" hidden>
+        <p class="start-label">Latest chapter · Russian 05</p>
+        <p class="start-title">Числа · Numbers</p>
+        <p>Zero to one thousand, building numbers, prices and ages.</p>
+        <a class="button" href="russian-numbers.html">Open chapter</a>
+      </aside>
     </div>
 
-    <section class="today">
-      <div>
-        <p class="eyebrow">Current chapter · English 05</p>
-        <h2>Present simple or continuous?</h2>
-        <p>Choose between routines and facts, or actions happening around now.</p>
-        <a class="button" href="present-tenses.html">Open chapter</a>
-      </div>
-      <div class="today-example" aria-label="Example correction">
-        <p><strong>I usually work at home.</strong></p>
-        <p class="right">I’m working at the office today.</p>
-      </div>
+    <div class="language-tabs" role="navigation" aria-label="Choose a language">
+      <a class="language-tab" data-tab="en" href="index.html"><span class="tab-glyph" aria-hidden="true">Aa</span>English</a>
+      <a class="language-tab" data-tab="hi" href="index.html?lang=hi"><span class="tab-glyph" aria-hidden="true" lang="hi">अ</span>Hindi</a>
+      <a class="language-tab" data-tab="ru" href="index.html?lang=ru"><span class="tab-glyph" aria-hidden="true" lang="ru">Я</span>Russian</a>
+      <a class="language-tab" data-tab="ne" href="index.html?lang=ne"><span class="tab-glyph" aria-hidden="true">N</span>Native-like English</a>
+    </div>
+
+    <section class="language-doors" aria-label="Your progress">
+      <article class="language-door" data-language-door="en" data-for="en">
+        <div class="door-top"><span class="door-glyph" aria-hidden="true" lang="en">Aa</span><div><h2 class="door-name">English</h2><span class="door-native">English</span></div></div>
+        <span class="door-meta" data-door-meta>0 of 9 chapters complete</span>
+        <div class="door-progress" role="progressbar" aria-label="English chapters completed" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" data-door-track><i data-door-bar></i></div>
+        <div class="door-actions"><a class="button" href="past.html" data-door-cta>Start chapter 01</a></div>
+      </article>
+      <article class="language-door" data-language-door="hi" data-for="hi" hidden>
+        <div class="door-top"><span class="door-glyph" aria-hidden="true" lang="hi">अ</span><div><h2 class="door-name">Hindi</h2><span class="door-native">हिन्दी</span></div></div>
+        <span class="door-meta" data-door-meta>0 of 4 chapters complete</span>
+        <div class="door-progress" role="progressbar" aria-label="Hindi chapters completed" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" data-door-track><i data-door-bar></i></div>
+        <div class="door-actions"><a class="button" href="hindi-greetings.html" data-door-cta>Start chapter 01</a></div>
+      </article>
+      <article class="language-door" data-language-door="ru" data-for="ru" hidden>
+        <div class="door-top"><span class="door-glyph" aria-hidden="true" lang="ru">Я</span><div><h2 class="door-name">Russian</h2><span class="door-native">Русский</span></div></div>
+        <span class="door-meta" data-door-meta>0 of 5 chapters complete</span>
+        <div class="door-progress" role="progressbar" aria-label="Russian chapters completed" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" data-door-track><i data-door-bar></i></div>
+        <div class="door-actions"><a class="button" href="russian-alphabet.html" data-door-cta>Start chapter 01</a></div>
+      </article>
+      <article class="language-door" data-language-door="ne" data-for="ne" hidden>
+        <div class="door-top"><span class="door-glyph" aria-hidden="true" lang="en">N</span><div><h2 class="door-name">Native-like English</h2><span class="door-native">Precision and idiom</span></div></div>
+        <span class="door-meta" data-door-meta>0 of 1 chapters complete</span>
+        <div class="door-progress" role="progressbar" aria-label="Native-like English chapters completed" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" data-door-track><i data-door-bar></i></div>
+        <div class="door-actions"><a class="button" href="ne-precision-moves.html" data-door-cta>Start chapter 01</a></div>
+      </article>
     </section>
 
-    <section>
-      <div class="section-heading"><div><p class="eyebrow">English</p><h2>Available chapters</h2></div><p>Lesson → Review → Practice</p></div>
+    <section class="language-section" id="english" data-for="en">
+      <div class="section-heading"><div><p class="eyebrow">English</p><h2>Nine chapters</h2></div><p>Lesson → Review → Practice</p></div>
       <div class="lesson-grid">
         <a class="lesson-card" href="past.html" data-lesson-id="past"><span class="lesson-number">Chapter 01</span><h3>Past ideas</h3><p>Didn't, could and would.</p><p class="russian-note">О прошлом</p><span class="status" data-status>Lesson + 6 questions</span></a>
         <a class="lesson-card" href="phrases.html" data-lesson-id="phrases"><span class="lesson-number">Chapter 02</span><h3>Natural phrases</h3><p>Take a photo, make a decision and more.</p><p class="russian-note">Естественные сочетания</p><span class="status" data-status>Lesson + 6 questions</span></a>
         <a class="lesson-card" href="quantity.html" data-lesson-id="quantity"><span class="lesson-number">Chapter 03</span><h3>Much or many?</h3><p>A quick way to choose.</p><p class="russian-note">Сколько?</p><span class="status" data-status>Lesson + 6 questions</span></a>
         <a class="lesson-card" href="pronunciation.html" data-lesson-id="pronunciation"><span class="lesson-number">Chapter 04</span><h3>Pronunciation notebook</h3><p>Difficult words and reflexive pronouns.</p><p class="russian-note">Произношение и возвратные местоимения</p><span class="status" data-status>Lesson + 8 questions</span></a>
         <a class="lesson-card" href="present-tenses.html" data-lesson-id="present-tenses"><span class="lesson-number">Chapter 05</span><h3>Present simple or continuous?</h3><p>Habits and facts versus actions around now.</p><p class="russian-note">Обычно или прямо сейчас?</p><span class="status" data-status>Lesson + 20 questions</span></a>
+        <a class="lesson-card" href="english-reading-monkey.html" data-lesson-id="english-reading-monkey"><span class="lesson-number">Chapter 06</span><h3>The Monkey on the Balcony</h3><p>A Delhi reading story with phrases, vocabulary and grammar.</p><p class="russian-note">Чтение и пересказ</p><span class="status" data-status>Reading + 12 questions</span></a>
+        <a class="lesson-card" href="tense-system.html" data-lesson-id="tense-system"><span class="lesson-number">Chapter 07</span><h3>The English tense system</h3><p>A visual map of time, viewpoint and helping verbs.</p><p class="russian-note">Карта времён</p><span class="status" data-status>Visual lesson + 14 questions</span></a>
+        <a class="lesson-card" href="words-precise.html" data-lesson-id="words-precise"><span class="lesson-number">Chapter 08</span><h3>Five precise words</h3><p>Accurate, alternative, appropriate, convince, receipt or recipe.</p><p class="russian-note">Слова без перевода</p><span class="status" data-status>Lesson + 18 questions</span></a>
+        <a class="lesson-card" href="speaking-gaps.html" data-lesson-id="speaking-gaps"><span class="lesson-number">Chapter 09</span><h3>Small words, big difference</h3><p>Be, not, to, past forms, questions and everyday phrases.</p><p class="russian-note">Маленькие слова</p><span class="status" data-status>Lesson + 23 questions</span></a>
       </div>
     </section>
 
-    <section class="future-languages">
-      <a class="future-language-link" href="hindi-numbers.html"><p class="eyebrow">Hindi</p><h3>Chapters 01–04 · Namaste to numbers</h3><p>Greet and introduce people, learn plural patterns, read Devanagari, then count and use numbers in daily life.</p></a>
-      <a class="future-language-link" href="russian-numbers.html"><p class="eyebrow">Russian · Русский</p><h3>Chapters 01–05 · Алфавит to numbers</h3><p>Read Cyrillic, introduce yourself, describe things, then build and use numbers through 1,000.</p></a>
+    <section class="language-section" id="hindi" data-for="hi" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Hindi · हिन्दी</p><h2>Four chapters</h2></div><p>Namaste to numbers</p></div>
+      <div class="lesson-grid">
+        <a class="lesson-card" href="hindi-greetings.html" data-lesson-id="hindi-greetings"><span class="lesson-number">Chapter 01</span><h3>Namaste · Greetings</h3><p>Greetings, introductions, am/is/are, questions and names.</p><span class="status" data-status>Lesson + 24 questions</span></a>
+        <a class="lesson-card" href="hindi-plurals.html" data-lesson-id="hindi-plurals"><span class="lesson-number">Chapter 02</span><h3>Bahuvachan · Plurals</h3><p>Direct plural patterns in Roman Hindi, with body vocabulary.</p><span class="status" data-status>Lesson + 12 questions</span></a>
+        <a class="lesson-card" href="hindi-reading.html" data-lesson-id="hindi-reading"><span class="lesson-number">Chapter 03</span><h3>पढ़ना · Reading</h3><p>Devanagari vowels, marks and consonants, then a short passage.</p><span class="status" data-status>Lesson + 16 questions</span></a>
+        <a class="lesson-card" href="hindi-numbers.html" data-lesson-id="hindi-numbers"><span class="lesson-number">Chapter 04</span><h3>Ginti · Numbers</h3><p>Zero to one hundred, then larger numbers for prices and ages.</p><span class="status" data-status>Lesson + 16 questions</span></a>
+      </div>
+    </section>
+
+    <section class="language-section" id="russian" data-for="ru" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Russian · Русский</p><h2>Five chapters</h2></div><p>Алфавит to numbers</p></div>
+      <div class="lesson-grid">
+        <a class="lesson-card" href="russian-alphabet.html" data-lesson-id="russian-alphabet"><span class="lesson-number">Chapter 01</span><h3>Русский алфавит · Alphabet</h3><p>Read Cyrillic through useful letter groups and real words.</p><span class="status" data-status>Lesson + 12 questions</span></a>
+        <a class="lesson-card" href="russian-introductions.html" data-lesson-id="russian-introductions"><span class="lesson-number">Chapter 02</span><h3>Знакомство · Meeting someone</h3><p>Greetings, names, pronouns and where you are from.</p><span class="status" data-status>Lesson + 12 questions</span></a>
+        <a class="lesson-card" href="russian-nouns.html" data-lesson-id="russian-nouns"><span class="lesson-number">Chapter 03</span><h3>Существительные · Nouns</h3><p>Sounds, gender, plural patterns and everyday vocabulary.</p><span class="status" data-status>Lesson + 12 questions</span></a>
+        <a class="lesson-card" href="russian-adjectives.html" data-lesson-id="russian-adjectives"><span class="lesson-number">Chapter 04</span><h3>Прилагательные · Adjectives</h3><p>Endings, everyday descriptions and asking what something is like.</p><span class="status" data-status>Lesson + 12 questions</span></a>
+        <a class="lesson-card" href="russian-numbers.html" data-lesson-id="russian-numbers"><span class="lesson-number">Chapter 05</span><h3>Числа · Numbers</h3><p>Zero to one thousand, building numbers, prices and ages.</p><span class="status" data-status>Lesson + 18 questions</span></a>
+      </div>
+    </section>
+    <section class="language-section" id="native" data-for="ne" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Native-like English</p><h2>One chapter so far</h2></div><p>Lesson → IPA → Traps → Practice</p></div>
+      <div class="lesson-grid">
+        <a class="lesson-card" href="ne-precision-moves.html" data-lesson-id="ne-precision-moves"><span class="lesson-number">Chapter 01</span><h3>Precision moves</h3><p>Had it not been for…, not so much X as Y, and What… is…</p><span class="status" data-status>Lesson + IPA + 17 questions</span></a>
+      </div>
     </section>
   </main>
   <footer><div class="footer-inner">Small chapters, useful examples, regular review.</div></footer>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261124a"></script>
 </body>
 </html>

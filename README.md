@@ -1,6 +1,6 @@
 # Language Notes
 
-An organised GitHub Pages notebook for learning English, Hindi and Russian through short chapters, saved corrections and optional practice.
+An organised GitHub Pages notebook with four tracks: English (for Laima), Hindi, Russian, and Native-like English (my own, for sounding precise and idiomatic). Short chapters, saved corrections and optional practice.
 
 Live site: https://crisnapatel.github.io/language-notes/
 
