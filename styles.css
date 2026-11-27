@@ -829,3 +829,64 @@ main.chapterV2 { width: min(1040px, calc(100% - 56px)); color: #1e293b; font-siz
   .lesson-card.lessonCardV2 { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 16px; }
   .lessonCardNumber { width: 40px; height: 40px; font-size: 1rem; }
 }
+
+/* Corrections: her sentence → corrected sentence, side by side, with the edits highlighted */
+.fix-pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fix-pairs li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr); border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+.fix-pairs li > * { margin: 0; padding: 12px 15px; }
+.fix-pairs li > * + * { border-left: 1px solid var(--line); }
+.fix-pairs .fix-head { border: 0; background: transparent; }
+.fix-pairs .fix-head span { padding: 0 15px 2px; border: 0; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+.fix-pairs .fix-head span:nth-child(1) { color: var(--danger); }
+.fix-pairs .fix-head span:nth-child(2) { color: var(--sage); }
+.fix-pairs .fix-head span:nth-child(3) { color: var(--muted); }
+.fix-pairs .said, .fix-pairs .better { font-family: var(--serif); font-size: 1.04rem; line-height: 1.6; }
+.fix-pairs .said { color: var(--muted); background: #fffafa; }
+.fix-pairs .better { color: var(--ink); background: #f6fdf9; }
+.fix-pairs .why { color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+.fix-pairs .said::before, .fix-pairs .better::before { display: none; font-family: system-ui, sans-serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+.fix-pairs .said::before { content: "You said"; color: var(--danger); }
+.fix-pairs .better::before { content: "Better"; color: var(--sage); }
+.fix-pairs del, .fix-pairs ins, .fix-pairs .gap { padding: 0 3px; border-radius: 4px; cursor: help; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.fix-pairs del { background: #fee2e2; color: var(--danger); text-decoration: line-through; text-decoration-color: rgba(185, 28, 28, 0.6); }
+.fix-pairs ins { background: var(--sage-pale); color: var(--accent-dark); font-weight: 700; text-decoration: none; box-shadow: inset 0 -2px 0 var(--accent-line); }
+.fix-pairs .gap { display: inline-block; min-width: 1.1em; margin: 0 1px; background: #fee2e2; color: var(--danger); font-weight: 700; text-align: center; }
+.fix-pairs .gap::before { content: "‸"; }
+.fix-pairs [data-tip]:hover, .fix-pairs [data-tip]:focus-visible, .fix-pairs [data-tip].is-open { outline: 2px solid currentColor; outline-offset: 1px; }
+.fix-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; color: var(--muted); font-size: 0.84rem; }
+.fix-legend del, .fix-legend ins { padding: 0 4px; border-radius: 4px; }
+.fix-legend del { background: #fee2e2; color: var(--danger); }
+.fix-legend ins { background: var(--sage-pale); color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+.fix-legend .gap { color: var(--danger); font-weight: 700; }
+.praise-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.praise-list li { padding: 6px 11px; border: 1px solid var(--accent-line); border-radius: 999px; background: var(--sage-pale); color: var(--accent-dark); font-family: var(--serif); font-size: 0.95rem; }
+
+/* The popover for a highlighted edit: hover on a computer, tap on a phone */
+.tipPop { position: absolute; z-index: 60; max-width: min(300px, calc(100vw - 16px)); padding: 8px 11px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 0.84rem; line-height: 1.4; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22); pointer-events: none; }
+.tipPop[hidden] { display: none; }
+.tipPop b { display: block; margin-bottom: 2px; font-size: 0.64rem; letter-spacing: 0.07em; text-transform: uppercase; }
+.tipPop.is-del b, .tipPop.is-gap b { color: #fca5a5; }
+.tipPop.is-ins b { color: #6ee7b7; }
+@media (max-width: 900px) {
+  .fix-pairs li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .fix-pairs .why { grid-column: 1 / -1; border-left: 0; border-top: 1px dashed var(--line); padding-top: 9px; }
+  .fix-pairs .fix-head span:nth-child(3) { display: none; }
+}
+@media (max-width: 600px) {
+  .fix-pairs li { grid-template-columns: minmax(0, 1fr); }
+  .fix-pairs li > * + * { border-left: 0; border-top: 1px solid var(--line); }
+  .fix-pairs .why { border-top-style: dashed; }
+  .fix-pairs .fix-head { display: none; }
+  .fix-pairs .said, .fix-pairs .better { font-size: 0.98rem; }
+  .fix-pairs .said::before, .fix-pairs .better::before { display: block; margin-bottom: 2px; }
+}
+
+/* Words she was looking for */
+.word-finds { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.word-find { display: flex; flex-direction: column; gap: 4px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.word-find .tried { margin: 0; color: var(--muted); font-size: 0.8rem; }
+.word-find .tried::before { content: "You tried: "; font-weight: 700; color: var(--peach); }
+.word-find .word { margin: 2px 0 0; font-family: var(--serif); font-size: 1.28rem; font-weight: 700; color: var(--accent-dark); }
+.word-find .word small { margin-left: 6px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.74rem; font-weight: 500; }
+.word-find .def { margin: 0; font-size: 0.88rem; }
+.word-find .ex { margin: 4px 0 0; padding-left: 9px; border-left: 3px solid var(--accent-line); font-family: var(--serif); font-size: 0.95rem; }

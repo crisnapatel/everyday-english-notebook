@@ -12,6 +12,66 @@ function writeProgress(progress) {
   localStorage.setItem(storageKey, JSON.stringify(progress));
 }
 
+/** Shows the data-tip of a highlighted edit: on hover with a mouse, on tap on a phone, on focus with a keyboard. */
+function setupEditTips() {
+  const targets = [...document.querySelectorAll("[data-tip]")];
+  if (!targets.length) return;
+  const pop = document.createElement("div");
+  pop.className = "tipPop";
+  pop.id = "edit-tip";
+  pop.setAttribute("role", "tooltip");
+  pop.hidden = true;
+  document.body.append(pop);
+  let current = null;
+  let lastPointer = { type: "", time: 0 };
+
+  const labelFor = (el) => (el.classList.contains("gap") ? ["is-gap", "Missing"] : el.tagName === "DEL" ? ["is-del", "Change this"] : ["is-ins", "Better"]);
+  const hide = () => {
+    if (!current) return;
+    current.classList.remove("is-open");
+    current.removeAttribute("aria-describedby");
+    current = null;
+    pop.hidden = true;
+  };
+  const show = (el) => {
+    if (current === el) return;
+    hide();
+    const [kind, label] = labelFor(el);
+    pop.className = `tipPop ${kind}`;
+    pop.replaceChildren(Object.assign(document.createElement("b"), { textContent: label }), document.createTextNode(el.dataset.tip));
+    pop.hidden = false;
+    const box = el.getBoundingClientRect();
+    const width = pop.offsetWidth;
+    const height = pop.offsetHeight;
+    const left = Math.max(8, Math.min(box.left + box.width / 2 - width / 2, document.documentElement.clientWidth - width - 8));
+    const above = box.top - height - 8;
+    const top = above >= 8 ? above : box.bottom + 8;
+    pop.style.left = `${left + window.scrollX}px`;
+    pop.style.top = `${top + window.scrollY}px`;
+    el.classList.add("is-open");
+    el.setAttribute("aria-describedby", pop.id);
+    current = el;
+  };
+
+  targets.forEach((el) => {
+    el.tabIndex = 0;
+    el.addEventListener("pointerdown", (event) => { lastPointer = { type: event.pointerType, time: Date.now() }; });
+    el.addEventListener("mouseenter", () => { if (lastPointer.type !== "touch" || Date.now() - lastPointer.time > 800) show(el); });
+    el.addEventListener("mouseleave", () => { if (lastPointer.type !== "touch" && current === el) hide(); });
+    el.addEventListener("focus", () => { if (Date.now() - lastPointer.time > 500) show(el); });
+    el.addEventListener("blur", () => { if (current === el) hide(); });
+    el.addEventListener("click", (event) => {
+      if (lastPointer.type === "mouse") return;
+      event.preventDefault();
+      if (current === el) hide(); else show(el);
+    });
+  });
+  document.addEventListener("pointerdown", (event) => { if (current && !event.target.closest("[data-tip]")) hide(); });
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
+  window.addEventListener("scroll", hide, { passive: true });
+  window.addEventListener("resize", hide);
+}
+
 function renderShell() {
   const page = document.body.dataset.page || "home";
   const languages = {
@@ -19,7 +79,7 @@ function renderShell() {
       label: "English",
       short: "EN",
       progressLabel: "English chapters",
-      chapterIds: ["past", "phrases", "quantity", "pronunciation", "present-tenses", "english-reading-monkey", "tense-system", "words-precise", "speaking-gaps"],
+      chapterIds: ["past", "phrases", "quantity", "pronunciation", "present-tenses", "english-reading-monkey", "tense-system", "words-precise", "speaking-gaps", "money-meeting"],
       links: [
         ["past", "past.html", "01", "Past ideas"],
         ["phrases", "phrases.html", "02", "Natural phrases"],
@@ -70,6 +130,15 @@ function renderShell() {
           ["phrases-upgrade", "9.7", "Everyday phrases"],
           ["well-not-no", "9.8", "Well, not No"],
           ["retell", "9.9", "Say it again, better"],
+        ]],
+        ["money-meeting", "money-meeting.html", "10", "Money, meetings and shopping", [
+          ["said-well", "10.1", "Said perfectly"],
+          ["money", "10.2", "Money and spending"],
+          ["meeting", "10.3", "The work meeting"],
+          ["vitamins", "10.4", "Health and vitamins"],
+          ["small-talk", "10.5", "Questions and small talk"],
+          ["words-found", "10.6", "Words you looked for"],
+          ["mixed-up", "10.7", "Easy to mix up"],
         ]],
       ],
     },
@@ -496,6 +565,8 @@ function setupSpeech() {
 const squash = (element) => (element?.textContent || "").replace(/\s+/g, " ").trim();
 
 const sectionKindRules = [
+  [".fix-pairs", "Corrections"],
+  [".word-finds", "Words"],
   [".reading-passage, .story, .story-text, .reading-text", "Reading"],
   [".letter-grid, .alphabet-strip", "Letters"],
   [".dialogue", "Dialogue"],
@@ -834,6 +905,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const upgraded = upgradeChapter();
   renderShell();
   if (!upgraded) setupChapterMap();
+  setupEditTips();
   renderChapterCorrections();
   setupChecks();
   setupSpeech();
